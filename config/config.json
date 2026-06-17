@@ -1,0 +1,29 @@
+{
+  "download_dir": "/Users/edy/Documents/Super Youtube Downloader/downloads",
+  "video_format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+  "max_height": 1080,
+  "prefer_free_formats": true,
+  "write_subtitles": true,
+  "subtitle_langs": [
+    "zh-CN",
+    "en"
+  ],
+  "write_thumbnail": true,
+  "embed_thumbnail": true,
+  "embed_subtitles": true,
+  "embed_metadata": true,
+  "sleep_interval": 2,
+  "max_sleep_interval": 5,
+  "ratelimit": null,
+  "retries": 10,
+  "fragment_retries": 10,
+  "skip_unavailable_fragments": true,
+  "noprogress": false,
+  "concurrent_fragment_downloads": 4,
+  "proxy": null,
+  "use_tor": false,
+  "user_agent": null,
+  "cookies_file": null,
+  "concurrent_downloads": 4,
+  "ffmpeg_location": null
+}
