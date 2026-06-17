@@ -39,11 +39,13 @@ DEFAULT_CONFIG = {
     "impersonate_target": None,
 }
 
+
 def _get_config_paths():
     return [
         (HOME_CONFIG_DIR, HOME_CONFIG_FILE),
         (LOCAL_CONFIG_DIR, LOCAL_CONFIG_FILE),
     ]
+
 
 def _get_active_config_location():
     for dir_path, file_path in _get_config_paths():
@@ -57,12 +59,14 @@ def _get_active_config_location():
             continue
     return LOCAL_CONFIG_DIR, LOCAL_CONFIG_FILE
 
+
 def get_config_file():
     for _, file_path in _get_config_paths():
         if file_path.exists():
             return file_path
     _, file_path = _get_active_config_location()
     return file_path
+
 
 def load_config():
     config_file = get_config_file()
@@ -78,6 +82,7 @@ def load_config():
     save_config(DEFAULT_CONFIG)
     return DEFAULT_CONFIG.copy()
 
+
 def save_config(config):
     config_file = get_config_file()
     try:
@@ -88,8 +93,10 @@ def save_config(config):
         with open(LOCAL_CONFIG_FILE, "w", encoding="utf-8") as f:
             json.dump(config, f, indent=2, ensure_ascii=False)
 
+
 def get_config_location():
     return str(get_config_file())
+
 
 def get_download_dir(config):
     download_dir = Path(config["download_dir"])

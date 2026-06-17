@@ -17,8 +17,10 @@ USER_AGENTS = [
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
 ]
 
+
 def get_random_user_agent():
     return random.choice(USER_AGENTS)
+
 
 def detect_js_runtime():
     for runtime in ["node", "deno", "quickjs", "qjs"]:
@@ -29,7 +31,9 @@ def detect_js_runtime():
             return f"{runtime}:{path}"
     return None
 
+
 _cached_available_targets = None
+
 
 def check_curl_cffi_available():
     try:
@@ -37,6 +41,7 @@ def check_curl_cffi_available():
         return True
     except ImportError:
         return False
+
 
 def get_available_impersonate_targets():
     global _cached_available_targets
@@ -58,11 +63,13 @@ def get_available_impersonate_targets():
     _cached_available_targets = []
     return []
 
+
 def get_random_impersonate_target():
     targets = get_available_impersonate_targets()
     if not targets:
         return None
     return random.choice(targets)
+
 
 def build_ytdlp_options(config, output_template=None, is_playlist=False):
     download_dir = get_download_dir(config)
@@ -143,7 +150,7 @@ def build_ytdlp_options(config, output_template=None, is_playlist=False):
             target = get_random_impersonate_target()
         if target is not None:
             ydl_opts["impersonate"] = target
-            print(f"[客户端伪装] {target}")
+            print(f"[客户端] {target}")
 
     js_runtime = detect_js_runtime()
     if js_runtime:
@@ -168,12 +175,14 @@ def build_ytdlp_options(config, output_template=None, is_playlist=False):
 
     return ydl_opts
 
+
 def is_playlist_url(url):
     if "youtube.com" in url or "youtu.be" in url:
         parsed = urlparse(url)
         query = parse_qs(parsed.query)
         return "list" in query or "/playlist" in parsed.path
     return False
+
 
 def get_video_info(url, config):
     ydl_opts = build_ytdlp_options(config)
@@ -184,10 +193,11 @@ def get_video_info(url, config):
         info = ydl.extract_info(url, download=False)
         return info
 
+
 def download_single_video(url, config):
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"开始下载: {url}")
-    print(f"{'='*60}\n")
+    print(f"{'=' * 60}\n")
 
     ydl_opts = build_ytdlp_options(config, is_playlist=False)
 
@@ -203,10 +213,11 @@ def download_single_video(url, config):
         return False
     return False
 
+
 def download_playlist(url, config):
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"检测到播放列表，开始批量下载...")
-    print(f"{'='*60}\n")
+    print(f"{'=' * 60}\n")
 
     ydl_opts = build_ytdlp_options(config, is_playlist=True)
     ydl_opts["yes_playlist"] = True
@@ -220,6 +231,7 @@ def download_playlist(url, config):
     except Exception as e:
         print(f"\n[错误] 播放列表下载失败: {e}")
         return False
+
 
 def download_from_file(file_path, config):
     file_path = Path(file_path)
@@ -257,10 +269,11 @@ def download_from_file(file_path, config):
             print(f"\n等待 {sleep_time:.1f} 秒后继续...")
             time.sleep(sleep_time)
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"[结果] 成功 {success_count}/{len(urls)} 个")
-    print(f"{'='*60}\n")
+    print(f"{'=' * 60}\n")
     return success_count > 0
+
 
 def list_formats(url, config):
     ydl_opts = build_ytdlp_options(config)

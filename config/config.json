@@ -1,5 +1,5 @@
 {
-  "download_dir": "/Users/edy/Documents/Super Youtube Downloader/downloads",
+  "download_dir": "/Users/edy/Documents/media-downloader-cli/downloads",
   "video_format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
   "max_height": 1080,
   "prefer_free_formats": true,

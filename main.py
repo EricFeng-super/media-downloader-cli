@@ -12,6 +12,7 @@ from downloader import (
     is_playlist_url,
 )
 
+
 def print_banner():
     banner = r"""
    _____  _    _ ______  _____ ______    ______ _____  _    _ _    _ _____ 
@@ -25,18 +26,22 @@ def print_banner():
     """
     print(banner)
 
+
 def cmd_download(args, config):
     url = args.url
     if args.playlist or is_playlist_url(url):
         return download_playlist(url, config)
     return download_single_video(url, config)
 
+
 def cmd_batch(args, config):
     return download_from_file(args.file, config)
+
 
 def cmd_formats(args, config):
     list_formats(args.url, config)
     return True
+
 
 def cmd_config(args, config):
     if args.show:
@@ -80,6 +85,7 @@ def cmd_config(args, config):
     print(f"使用 'main.py config --show' 查看完整配置")
     return True
 
+
 def cmd_info(args, config):
     from downloader import get_video_info
     info = get_video_info(args.url, config)
@@ -98,6 +104,7 @@ def cmd_info(args, config):
                     seen.add(h)
                     print(f"  - {h}p  {'(视频+音频)' if fmt.get('acodec') != 'none' else '(仅视频)'}")
     return True
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -153,6 +160,7 @@ def main():
     else:
         parser.print_help()
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()
